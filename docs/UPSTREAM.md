@@ -1,0 +1,74 @@
+# オリジナルの更新の取り込みとリリース
+
+## 構成
+
+オリジナルとの差分を小さくするため、追加機能は別のフォルダーに分けています。
+
+| 場所 | 内容 |
+|---|---|
+| `src/i18n/` | 翻訳。英語の原文がそのまま翻訳キーになります |
+| `src/enhanced/` | 表示言語、インポート、競合の警告。`main.ts` がビルドの入口です |
+| `src/main.ts` | オリジナル。設定タブを差し替えるための `createSettingTab()` だけ追加 |
+| `src/settings.ts` | オリジナル。ボタンなど直接表示する文字列を `t()` で囲んだだけ |
+| `src/commands/`、`src/utils/` | オリジナルのまま |
+
+設定項目名、説明、選択肢、コマンド名は表示直前に翻訳するので、オリジナルのコードに手を加える必要はありません。
+
+## 取り込み手順
+
+初回だけ、オリジナルを `upstream` として登録します。
+
+```bash
+git remote add upstream https://github.com/kepano/obsidian-minimal-settings.git
+git remote set-url --push upstream DISABLED
+```
+
+1. 作業用ブランチで取り込みます。タグは自分のリリースと混ざるので取得しません。
+
+   ```bash
+   git fetch --no-tags upstream main
+   git switch -c merge-upstream main
+   git log --oneline main..upstream/main
+   git merge upstream/main
+   ```
+
+2. 競合を解消します。`manifest.json`、`versions.json`、`package.json` のバージョン、README、`release.yml` はこのリポジトリ側を残します。依存関係の更新は取り込みます。履歴を共有しているので、PRはスカッシュせずマージコミットで取り込んでください。
+3. 未翻訳の文字列を確認します。
+
+   ```bash
+   npm ci
+   npm run check:i18n
+   ```
+
+   - `not in src/i18n/en.ts`：`en.ts` の `upstreamStrings` と `ja.ts` に追加します。固有名詞は `properNouns` に追加します。
+   - `wrap in t()`：該当箇所を `t('...')` で囲みます。
+   - `unused key`：不要になった翻訳を削除します。
+
+4. 設定キー、初期値、選択肢、スライダー範囲、コマンドIDの変化を確認します。
+
+   ```bash
+   npm test
+   ```
+
+   `baseline.test.mjs` が失敗したら、差分がオリジナルの変更どおりかを確認してから基準を更新します。
+
+   ```bash
+   npm run test:update-baseline
+   ```
+
+5. `npm run lint` と `npm run build` を実行し、テスト用の保管庫で表示を確認します。
+6. READMEの対応表と `CHANGELOG.md` を更新します。
+
+## リリース手順
+
+1. `manifest.json`、`package.json`、`package-lock.json`、`versions.json`、`CHANGELOG.md` のバージョンを更新し、`main` に取り込みます。
+2. バージョンと同じ名前のタグを付けて送信します。
+
+   ```bash
+   git tag 1.0.0
+   git push origin 1.0.0
+   ```
+
+3. GitHub Actionsが `main.js`、`manifest.json`、`styles.css` を付けた下書きリリース「v1.0.0」を作ります。内容を確認して公開します。
+
+タグは `v` なしを推奨します。Obsidianのコミュニティプラグインは、タグと `manifest.json` のバージョンの完全一致が条件だからです。`v1.0.0` のタグでもワークフローは動きます。
