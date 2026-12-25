@@ -33,7 +33,7 @@ function loadEnv() {
   }
 }
 
-const PLUGIN_ID = "obsidian-minimal-settings";
+const PLUGIN_ID = "minimal-theme-settings-enhanced";
 
 // Vault name = the folder that contains .obsidian in OBSIDIAN_PATH (used to
 // target the right vault when reloading via the Obsidian CLI).
@@ -102,7 +102,7 @@ loadEnv();
 
 const context = await esbuild.context({
   banner: { js: banner },
-  entryPoints: ["src/main.ts"],
+  entryPoints: ["src/enhanced/main.ts"],
   bundle: true,
   external: [
     "obsidian",

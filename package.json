@@ -1,11 +1,16 @@
 {
-  "name": "obsidian-minimal-theme",
-  "version": "8.2.3",
-  "description": "Minimal",
+  "name": "minimal-theme-settings-enhanced",
+  "version": "1.0.0",
+  "description": "Minimal Theme Settings with Japanese and English UI",
   "main": "main.js",
   "scripts": {
     "dev": "node esbuild.config.mjs",
-    "build": "tsc -noEmit -skipLibCheck && node esbuild.config.mjs production"
+    "build": "tsc -noEmit -skipLibCheck && node esbuild.config.mjs production",
+    "typecheck": "tsc -noEmit -skipLibCheck",
+    "lint": "eslint src",
+    "check:i18n": "node scripts/check-i18n.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:update-baseline": "UPDATE_BASELINE=1 node --test tests/baseline.test.mjs"
   },
   "keywords": [],
   "author": "",

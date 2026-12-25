@@ -25,13 +25,18 @@ export default class MinimalTheme extends Plugin {
 
   async onload() {
     await this.loadSettings();
-    this.addSettingTab(new MinimalSettingsTab(this.app, this));
+    this.addSettingTab(this.createSettingTab());
     
     loadRules();
     this.setupListeners();
     this.refresh();
     
     registerAllCommands(this);
+  }
+
+  // Overridden by the Enhanced entry point (src/enhanced/main.ts).
+  protected createSettingTab(): MinimalSettingsTab {
+    return new MinimalSettingsTab(this.app, this);
   }
 
   onunload() {

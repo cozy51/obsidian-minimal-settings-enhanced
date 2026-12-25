@@ -4,7 +4,7 @@ This plugin is considered feature complete. The main goal going forward is keepi
 
 ## Reporting issues
 
-Before opening an issue, please search [existing issues](https://github.com/kepano/obsidian-minimal-settings/issues) to avoid duplicates. When reporting a bug, include:
+Before opening an issue, please search [existing issues](https://github.com/cozy51/obsidian-minimal-settings-enhanced/issues) to avoid duplicates. When reporting a bug, include:
 
 - Obsidian version and operating system
 - Plugin version

@@ -1,5 +1,6 @@
 import { App, PluginSettingTab, Setting, SettingDefinition, SettingDefinitionItem, SliderComponent } from 'obsidian';
 import MinimalTheme from "./main";
+import { t } from './i18n';
 
 type NumericSettingKey = 'textSmall' | 'lineHeight' | 'lineWidth' | 'lineWidthWide' | 'maxWidth';
 
@@ -84,7 +85,7 @@ export class MinimalSettingsTab extends PluginSettingTab {
         desc: 'Learn how to use Minimal and read the documentation.',
         render: (setting: Setting) => {
           setting.addButton(button => button
-            .setButtonText('Open')
+            .setButtonText(t('Open'))
             .onClick(() => window.open('https://minimal.guide')));
         },
       },
@@ -109,21 +110,21 @@ export class MinimalSettingsTab extends PluginSettingTab {
             app.setting.openTabById(id);
           };
 
-          setting.setDesc('Use the Style Settings plugin to fully customize Minimal.');
+          setting.setDesc(t('Use the Style Settings plugin to fully customize Minimal.'));
           if (enabled) {
             setting.addButton(button => button
-              .setButtonText('Open')
+              .setButtonText(t('Open'))
               .onClick(openSettings));
           } else if (installed) {
             setting.addButton(button => button
-              .setButtonText('Enable')
+              .setButtonText(t('Enable'))
               .onClick(async () => {
                 await app.plugins.enablePlugin(id);
                 this.update();
               }));
           } else {
             setting.addButton(button => button
-              .setButtonText('Install')
+              .setButtonText(t('Install'))
               .onClick(() => window.open(`obsidian://show-plugin?id=${id}`)));
           }
         },
@@ -424,7 +425,7 @@ export class MinimalSettingsTab extends PluginSettingTab {
         // to its left, matching Obsidian's appearance settings.
         setting.addExtraButton(button => button
           .setIcon('rotate-ccw')
-          .setTooltip('Restore default')
+          .setTooltip(t('Restore default'))
           .onClick(async () => {
             const value = DEFAULT_SETTINGS[key];
             this.plugin.settings[key] = value;

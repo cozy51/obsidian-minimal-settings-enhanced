@@ -1,0 +1,202 @@
+{
+  "defaults": {
+    "lightStyle": "minimal-light",
+    "darkStyle": "minimal-dark",
+    "lightScheme": "minimal-default-light",
+    "darkScheme": "minimal-default-dark",
+    "lineHeight": 1.5,
+    "lineWidth": 40,
+    "lineWidthWide": 50,
+    "maxWidth": 88,
+    "textNormal": 16,
+    "textSmall": 13,
+    "imgGrid": false,
+    "imgWidth": "img-default-width",
+    "tableWidth": "table-default-width",
+    "iframeWidth": "iframe-default-width",
+    "mapWidth": "map-default-width",
+    "chartWidth": "chart-default-width",
+    "colorfulHeadings": false,
+    "colorfulFrame": false,
+    "colorfulActiveStates": false,
+    "trimNames": true,
+    "labeledNav": false,
+    "fullWidthMedia": true,
+    "bordersToggle": true,
+    "minimalStatus": true,
+    "focusMode": false,
+    "underlineInternal": true,
+    "underlineExternal": true,
+    "folding": true,
+    "lineNumbers": false,
+    "readableLineLength": false
+  },
+  "controls": {
+    "lightScheme": [
+      "minimal-default-light",
+      "minimal-atom-light",
+      "minimal-ayu-light",
+      "minimal-catppuccin-light",
+      "minimal-eink-light",
+      "minimal-everforest-light",
+      "minimal-flexoki-light",
+      "minimal-gruvbox-light",
+      "minimal-macos-light",
+      "minimal-nord-light",
+      "minimal-rose-pine-light",
+      "minimal-notion-light",
+      "minimal-solarized-light",
+      "minimal-things-light"
+    ],
+    "lightStyle": [
+      "minimal-light",
+      "minimal-light-white",
+      "minimal-light-tonal",
+      "minimal-light-contrast"
+    ],
+    "darkScheme": [
+      "minimal-default-dark",
+      "minimal-atom-dark",
+      "minimal-ayu-dark",
+      "minimal-catppuccin-dark",
+      "minimal-dracula-dark",
+      "minimal-eink-dark",
+      "minimal-everforest-dark",
+      "minimal-flexoki-dark",
+      "minimal-gruvbox-dark",
+      "minimal-macos-dark",
+      "minimal-nord-dark",
+      "minimal-rose-pine-dark",
+      "minimal-notion-dark",
+      "minimal-solarized-dark",
+      "minimal-things-dark"
+    ],
+    "darkStyle": [
+      "minimal-dark",
+      "minimal-dark-tonal",
+      "minimal-dark-black"
+    ],
+    "labeledNav": "toggle",
+    "colorfulFrame": "toggle",
+    "colorfulActiveStates": "toggle",
+    "colorfulHeadings": "toggle",
+    "minimalStatus": "toggle",
+    "trimNames": "toggle",
+    "bordersToggle": "toggle",
+    "focusMode": "toggle",
+    "underlineInternal": "toggle",
+    "underlineExternal": "toggle",
+    "imgGrid": "toggle",
+    "fullWidthMedia": "toggle",
+    "tableWidth": [
+      "table-default-width",
+      "table-wide",
+      "table-max",
+      "table-100"
+    ],
+    "imgWidth": [
+      "img-default-width",
+      "img-wide",
+      "img-max",
+      "img-100"
+    ],
+    "iframeWidth": [
+      "iframe-default-width",
+      "iframe-wide",
+      "iframe-max",
+      "iframe-100"
+    ],
+    "mapWidth": [
+      "map-default-width",
+      "map-wide",
+      "map-max",
+      "map-100"
+    ],
+    "chartWidth": [
+      "chart-default-width",
+      "chart-wide",
+      "chart-max",
+      "chart-100"
+    ]
+  },
+  "sliders": {
+    "Small font size": [
+      9,
+      20,
+      1
+    ],
+    "Line height": [
+      1.1,
+      2,
+      0.1
+    ],
+    "Normal line width": [
+      20,
+      100,
+      1
+    ],
+    "Wide line width": [
+      20,
+      100,
+      1
+    ],
+    "Maximum line width": [
+      70,
+      96,
+      1
+    ]
+  },
+  "commands": [
+    "increase-body-font-size",
+    "decrease-body-font-size",
+    "toggle-minimal-dark-cycle",
+    "toggle-minimal-light-cycle",
+    "cycle-minimal-table-width",
+    "cycle-minimal-image-width",
+    "cycle-minimal-iframe-width",
+    "cycle-minimal-chart-width",
+    "cycle-minimal-map-width",
+    "toggle-hidden-borders",
+    "toggle-colorful-headings",
+    "toggle-minimal-focus-mode",
+    "toggle-minimal-colorful-frame",
+    "toggle-minimal-img-grid",
+    "toggle-minimal-switch",
+    "toggle-minimal-light-default",
+    "toggle-minimal-light-white",
+    "toggle-minimal-light-tonal",
+    "toggle-minimal-light-contrast",
+    "toggle-minimal-dark-default",
+    "toggle-minimal-dark-tonal",
+    "toggle-minimal-dark-black",
+    "toggle-minimal-atom-light",
+    "toggle-minimal-ayu-light",
+    "toggle-minimal-catppuccin-light",
+    "toggle-minimal-default-light",
+    "toggle-minimal-gruvbox-light",
+    "toggle-minimal-eink-light",
+    "toggle-minimal-everforest-light",
+    "toggle-minimal-flexoki-light",
+    "toggle-minimal-macos-light",
+    "toggle-minimal-notion-light",
+    "toggle-minimal-nord-light",
+    "toggle-minimal-rose-pine-light",
+    "toggle-minimal-solarized-light",
+    "toggle-minimal-things-light",
+    "toggle-minimal-atom-dark",
+    "toggle-minimal-ayu-dark",
+    "toggle-minimal-catppuccin-dark",
+    "toggle-minimal-dracula-dark",
+    "toggle-minimal-default-dark",
+    "toggle-minimal-eink-dark",
+    "toggle-minimal-everforest-dark",
+    "toggle-minimal-flexoki-dark",
+    "toggle-minimal-gruvbox-dark",
+    "toggle-minimal-macos-dark",
+    "toggle-minimal-nord-dark",
+    "toggle-minimal-notion-dark",
+    "toggle-minimal-rose-pine-dark",
+    "toggle-minimal-solarized-dark",
+    "toggle-minimal-things-dark"
+  ]
+}

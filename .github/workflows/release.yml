@@ -1,8 +1,11 @@
 name: Release Obsidian plugin
+# Push a tag equal to the manifest version ("1.0.0"). "v1.0.0" also works, but
+# Obsidian's community plugin installer needs the tag without the "v".
 on:
   push:
     tags:
-      - "*"
+      - "[0-9]*"
+      - "v[0-9]*"
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -11,15 +14,24 @@ jobs:
       id-token: write
       attestations: write
     steps:
-      - uses: actions/checkout@v3
-      - name: Use Node.js
-        uses: actions/setup-node@v3
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          node-version: "20.x"
-      - name: Build plugin
+          node-version: 22
+          cache: npm
+      - name: Check that the tag matches the version
         run: |
-          npm install
-          npm run build
+          version=$(node -p "require('./manifest.json').version")
+          if [ "$version" != "${GITHUB_REF_NAME#v}" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match manifest.json ($version)"
+            exit 1
+          fi
+          node -e "if (!(process.argv[1] in require('./versions.json'))) throw new Error('Add the version to versions.json')" "$version"
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run check:i18n
+      - run: npm test
+      - run: npm run build
       - name: Generate artifact attestation
         uses: actions/attest-build-provenance@v2
         with:
@@ -27,12 +39,12 @@ jobs:
             main.js
             styles.css
             manifest.json
-      - name: Create release
+      - name: Create draft release
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
         run: |
-          tag="${GITHUB_REF#refs/tags/}"
-          gh release create "$tag" \
-            --title="$tag" \
-            --draft \
+          gh release create "$GITHUB_REF_NAME" \
+            --title "v${GITHUB_REF_NAME#v}" \
+            --notes "See CHANGELOG.md for details." \
+            --verify-tag --draft \
             main.js manifest.json styles.css
