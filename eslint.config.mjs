@@ -19,7 +19,7 @@ const themeBrands = [
   'Solarized',
   'Things',
   'Dataview',
-  'Style Settings',
+  'Style Manager Enhanced',
   'Minimal',
 ];
 

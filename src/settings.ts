@@ -92,7 +92,7 @@ export class MinimalSettingsTab extends PluginSettingTab {
       {
         name: 'More options',
         render: (setting: Setting) => {
-          const id = 'obsidian-style-settings';
+          const id = 'style-manager-enhanced';
           // Internal APIs not exposed in the public typings.
           const app = this.app as App & {
             plugins: {
@@ -110,7 +110,7 @@ export class MinimalSettingsTab extends PluginSettingTab {
             app.setting.openTabById(id);
           };
 
-          setting.setDesc(t('Use the Style Settings plugin to fully customize Minimal.'));
+          setting.setDesc(t('Use the Style Manager Enhanced plugin to fully customize Minimal.'));
           if (enabled) {
             setting.addButton(button => button
               .setButtonText(t('Open'))
@@ -123,9 +123,10 @@ export class MinimalSettingsTab extends PluginSettingTab {
                 this.update();
               }));
           } else {
+            // Not in the community catalog, so obsidian://show-plugin cannot find it.
             setting.addButton(button => button
               .setButtonText(t('Install'))
-              .onClick(() => window.open(`obsidian://show-plugin?id=${id}`)));
+              .onClick(() => window.open('https://github.com/cozy51/obsidian-style-manager-enhanced')));
           }
         },
       },

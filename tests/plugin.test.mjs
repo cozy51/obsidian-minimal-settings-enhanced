@@ -151,3 +151,28 @@ test('every command runs', async () => {
   assert.equal(plugin.settings.lightScheme, 'minimal-things-light');
   assert.equal(plugin.settings.darkScheme, 'minimal-things-dark');
 });
+
+test('More options opens, enables or links to Style Manager Enhanced', async () => {
+  const { plugin, app } = await start();
+  const id = 'style-manager-enhanced';
+  const calls = [];
+  app.plugins.manifests = {};
+  app.plugins.enablePlugin = async pluginId => { calls.push(`enable ${pluginId}`); app.plugins.plugins[pluginId] = {}; };
+  app.setting = { open: () => calls.push('open'), openTabById: tabId => calls.push(`tab ${tabId}`) };
+  const previousWindow = globalThis.window;
+  globalThis.window = { ...previousWindow, open: url => calls.push(url) };
+  const click = async () => {
+    const setting = new Setting();
+    flatten(plugin.tab.getSettingDefinitions()).find(item => item.name === 'More options').render(setting);
+    await setting.buttons[0].click();
+  };
+  try {
+    await click();
+    app.plugins.manifests[id] = {};
+    await click();
+    await click();
+  } finally {
+    globalThis.window = previousWindow;
+  }
+  assert.deepEqual(calls, ['https://github.com/cozy51/obsidian-style-manager-enhanced', `enable ${id}`, 'open', `tab ${id}`]);
+});

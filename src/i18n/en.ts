@@ -8,7 +8,6 @@ export const upstreamStrings = [
   'Help',
   'Learn how to use Minimal and read the documentation.',
   'More options',
-  'Use the Style Settings plugin to fully customize Minimal.',
   'Open',
   'Enable',
   'Install',
@@ -143,6 +142,8 @@ export const upstreamStrings = [
 
 /** Strings added by the Enhanced fork. */
 export const enhancedStrings = [
+  'Use the Style Manager Enhanced plugin to fully customize Minimal.',
+
   'Display language',
   'Language used for this plugin\'s settings and commands.',
   'Follow Obsidian',

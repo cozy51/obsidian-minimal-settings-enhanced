@@ -13,6 +13,7 @@ Obsidianの[Minimal Theme](https://github.com/kepano/obsidian-minimal)を設定�
 - 設定画面、コマンド名、通知、確認ダイアログを日本語で表示します。英語にも切り替えられます。
 - オリジナル版の設定をインポートできます。
 - オリジナル版が同時に有効なときは警告します。
+- 「詳細オプション」から、Style Settingsの代わりにStyle Manager Enhancedを開きます。
 
 | Enhanced | 元にしたオリジナル | 必要なObsidian |
 |---|---|---|
@@ -82,7 +83,7 @@ Linux版Obsidian 1.16.2とMinimal 9.1.4で、次の組み合わせを確認し�
 | Folder Limit Enhanced | 1.4.1 | 問題なし |
 | Power Tables Enhanced | 1.0.0 | 問題なし |
 
-「詳細オプション」のボタンは、オリジナルと同じくStyle Settings専用です。Style Managerを使う場合は無視してください。
+「詳細オプション」のボタンは、オリジナルと違い、[Style Manager Enhanced](https://github.com/cozy51/obsidian-style-manager-enhanced)の設定画面を開きます。無効なときは有効化し、未インストールのときはGitHubのページを開きます。Style Settingsや、オリジナルのStyle Managerとは同時に有効にしないでください。
 
 ### 既知の問題
 
