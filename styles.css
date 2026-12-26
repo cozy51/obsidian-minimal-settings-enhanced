@@ -250,3 +250,28 @@ body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-ein
     background-color: var(--eink-paper) !important;
     color: var(--eink-ink) !important;
 }
+
+/*
+ * "Colorful active states" fills the active file with the accent color. The
+ * fill is too light for white text in most color schemes, so limit its
+ * lightness. Dark Catppuccin already pairs a light fill with dark text. File
+ * colors from snippets or other plugins must not win here, hence "!important".
+ */
+body.minimal-palette.colorful-active:not(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark, .theme-dark.minimal-catppuccin-dark) .nav-files-container .tree-item-self.is-active {
+    background-color: oklch(from var(--interactive-accent) min(l, 0.54) c h);
+}
+
+body.minimal-palette.colorful-active:not(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark) .nav-files-container .tree-item-self.is-active {
+    --text-normal: var(--text-on-accent);
+    --text-muted: var(--text-on-accent);
+    --icon-color: var(--text-on-accent);
+    --collapse-icon-color: var(--text-on-accent);
+    --nav-collapse-icon-color: var(--text-on-accent);
+    --nav-collapse-icon-color-collapsed: var(--text-on-accent);
+    color: var(--text-on-accent);
+}
+
+body.minimal-palette.colorful-active:not(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark) .nav-files-container .tree-item-self.is-active :is(.tree-item-inner, .nav-file-tag) {
+    color: var(--text-on-accent) !important;
+    opacity: 1;
+}
