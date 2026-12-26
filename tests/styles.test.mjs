@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import test from 'node:test';
+
+const css = readFileSync(new URL('../styles.css', import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+const rules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map(([, selector, body]) => ({ selector: selector.trim(), body }));
+const eink = rules.filter(({ body }) => /--eink-|--bg1|--tx1/.test(body));
+
+test('E-ink fixes only apply to the E-ink color schemes', () => {
+  assert.ok(eink.length > 0);
+  for (const { selector } of eink) assert.match(selector, /^body\.minimal-theme.*minimal-eink-/, selector);
+});
+
+test('E-ink fixes always set the background and the text color together', () => {
+  for (const { selector, body } of eink.filter(({ body }) => /background-color:/.test(body))) {
+    assert.match(body, /[^-]\bcolor:/, selector);
+  }
+});

@@ -1,3 +1,72 @@
 .setting-group > .setting-item-heading .setting-item-description {
     margin-top: 4px;
 }
+
+/*
+ * E-ink color scheme: keep highlighted items readable.
+ *
+ * Minimal fills highlighted items with the text color, but does not invert the
+ * text everywhere, so labels and icons disappear. Set the fill and the text
+ * together. ".minimal-theme" outranks the rules in the theme, whatever the
+ * load order.
+ */
+body.minimal-theme:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark),
+body.minimal-theme.theme-light.minimal-eink-light .theme-dark {
+    --eink-fill: var(--tx1);
+    --eink-on-fill: var(--bg1);
+}
+
+/* The low contrast styles use a gray fill, which needs the normal text color. */
+body.minimal-theme:is(.theme-light.minimal-eink-light.minimal-light-tonal, .theme-dark.minimal-eink-dark.minimal-dark-tonal) {
+    --eink-fill: var(--bg3);
+    --eink-on-fill: var(--tx1);
+}
+
+body.minimal-theme:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark) :is(
+    .tree-item-self.is-active,
+    .tree-item-self.is-clickable:hover,
+    .vertical-tab-nav-item.is-active,
+    .vertical-tab-nav-item:hover,
+    .horizontal-tab-nav-item.is-active,
+    .horizontal-tab-nav-item:hover,
+    .menu-item.selected:not(.is-label, .is-disabled),
+    .suggestion-item.is-selected,
+    .cm-tooltip-autocomplete > ul > li[aria-selected]
+) {
+    --text-normal: var(--eink-on-fill);
+    --text-muted: var(--eink-on-fill);
+    --text-faint: var(--eink-on-fill);
+    --text-error: var(--eink-on-fill);
+    --icon-color: var(--eink-on-fill);
+    --collapse-icon-color: var(--eink-on-fill);
+    --nav-collapse-icon-color: var(--eink-on-fill);
+    --nav-collapse-icon-color-collapsed: var(--eink-on-fill);
+    --nav-tag-color: var(--eink-on-fill);
+    --nav-tag-color-hover: var(--eink-on-fill);
+    --nav-tag-color-active: var(--eink-on-fill);
+    --code-normal: var(--eink-on-fill);
+    --hotkey-background: transparent;
+    background-color: var(--eink-fill);
+    color: var(--eink-on-fill);
+}
+
+/* File colors from snippets or other plugins would vanish on the fill. */
+body.minimal-theme:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark) .tree-item-self:is(.is-active, .is-clickable:hover) :is(.tree-item-inner, .nav-file-tag) {
+    color: var(--eink-on-fill) !important;
+    opacity: 1;
+}
+
+/*
+ * The option list inherits the text color of the select. Mark hover with a
+ * thicker outline instead of a fill, which also keeps the arrow visible.
+ */
+body.minimal-theme:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark) :is(select, .dropdown):hover {
+    background-color: var(--bg1);
+    box-shadow: 0 0 0 2px var(--tx1);
+    color: var(--tx1);
+}
+
+body.minimal-theme:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark) select option {
+    background-color: var(--bg1);
+    color: var(--tx1);
+}
