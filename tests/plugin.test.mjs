@@ -113,6 +113,17 @@ test('unloading removes every class and stops watching', async () => {
   assert.deepEqual([...body.classes].filter(name => name !== 'minimal-readable-off'), []);
 });
 
+test('the E-ink fixes follow the active theme', async () => {
+  const { app, body, theme } = await start({ minimalActive: false });
+  assert.ok(!body.classes.has('minimal-palette'));
+  theme.minimalActive = true;
+  app.workspace.trigger('css-change');
+  assert.ok(body.classes.has('minimal-palette'));
+  theme.minimalActive = false;
+  app.workspace.trigger('css-change');
+  assert.ok(!body.classes.has('minimal-palette'));
+});
+
 test('every control is saved and applied', async () => {
   const { plugin, files, body } = await start({ config: { theme: 'system' } });
   for (const { control } of flatten(plugin.tab.getSettingDefinitions()).filter(item => item.control)) {

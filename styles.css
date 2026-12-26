@@ -7,22 +7,25 @@
  *
  * Minimal fills highlighted items with the text color, but does not invert the
  * text everywhere, so labels and icons disappear. Set the fill and the text
- * together. ".minimal-theme" outranks the rules in the theme, whatever the
- * load order.
+ * together. ".minimal-palette" (src/enhanced/palette.ts) is only set while the
+ * colors of Minimal exist. It also outranks the rules in the theme, whatever
+ * the load order.
  */
-body.minimal-theme:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark),
-body.minimal-theme.theme-light.minimal-eink-light .theme-dark {
+body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark),
+body.minimal-palette.theme-light.minimal-eink-light .theme-dark {
+    --eink-paper: var(--bg1);
+    --eink-ink: var(--tx1);
     --eink-fill: var(--tx1);
     --eink-on-fill: var(--bg1);
 }
 
 /* The low contrast styles use a gray fill, which needs the normal text color. */
-body.minimal-theme:is(.theme-light.minimal-eink-light.minimal-light-tonal, .theme-dark.minimal-eink-dark.minimal-dark-tonal) {
+body.minimal-palette:is(.theme-light.minimal-eink-light.minimal-light-tonal, .theme-dark.minimal-eink-dark.minimal-dark-tonal) {
     --eink-fill: var(--bg3);
     --eink-on-fill: var(--tx1);
 }
 
-body.minimal-theme:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark) :is(
+body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark) :is(
     .tree-item-self.is-active,
     .tree-item-self.is-clickable:hover,
     .vertical-tab-nav-item.is-active,
@@ -31,12 +34,20 @@ body.minimal-theme:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-
     .horizontal-tab-nav-item:hover,
     .menu-item.selected:not(.is-label, .is-disabled),
     .suggestion-item.is-selected,
-    .cm-tooltip-autocomplete > ul > li[aria-selected]
+    .cm-tooltip-autocomplete > ul > li[aria-selected],
+    /* Callout Copy Buttons */
+    .callout-copy-button:hover,
+    /* Copy Box */
+    .copy-box-button:is(:hover, :focus-visible),
+    .copy-box-part:is(:hover, :focus-visible),
+    .copy-box-preset-option:hover
 ) {
     --text-normal: var(--eink-on-fill);
     --text-muted: var(--eink-on-fill);
     --text-faint: var(--eink-on-fill);
     --text-error: var(--eink-on-fill);
+    --text-success: var(--eink-on-fill);
+    --background-modifier-hover: var(--eink-fill);
     --icon-color: var(--eink-on-fill);
     --collapse-icon-color: var(--eink-on-fill);
     --nav-collapse-icon-color: var(--eink-on-fill);
@@ -51,7 +62,7 @@ body.minimal-theme:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-
 }
 
 /* File colors from snippets or other plugins would vanish on the fill. */
-body.minimal-theme:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark) .tree-item-self:is(.is-active, .is-clickable:hover) :is(.tree-item-inner, .nav-file-tag) {
+body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark) .tree-item-self:is(.is-active, .is-clickable:hover) :is(.tree-item-inner, .nav-file-tag) {
     color: var(--eink-on-fill) !important;
     opacity: 1;
 }
@@ -60,13 +71,182 @@ body.minimal-theme:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-
  * The option list inherits the text color of the select. Mark hover with a
  * thicker outline instead of a fill, which also keeps the arrow visible.
  */
-body.minimal-theme:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark) :is(select, .dropdown):hover {
-    background-color: var(--bg1);
-    box-shadow: 0 0 0 2px var(--tx1);
-    color: var(--tx1);
+body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark) :is(select, .dropdown):hover {
+    background-color: var(--eink-paper);
+    box-shadow: 0 0 0 2px var(--eink-ink);
+    color: var(--eink-ink);
 }
 
-body.minimal-theme:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark) select option {
-    background-color: var(--bg1);
-    color: var(--tx1);
+body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark) select option {
+    background-color: var(--eink-paper);
+    color: var(--eink-ink);
+}
+
+/*
+ * E-ink with the colorful window frame. Minimal derives the frame from the
+ * accent color, which gives black text on dark gray. Use solid colors instead.
+ */
+body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark).colorful-frame {
+    --eink-frame: var(--eink-ink);
+    --eink-on-frame: var(--eink-paper);
+    --frame-background: var(--eink-frame);
+    --frame-outline-color: color-mix(in srgb, var(--eink-frame) 65%, var(--eink-on-frame));
+    --frame-muted-color: var(--eink-on-frame);
+    --titlebar-background: var(--eink-frame);
+    --titlebar-background-focused: var(--eink-frame);
+    --titlebar-text-color: var(--eink-on-frame);
+    --titlebar-text-color-focused: var(--eink-on-frame);
+}
+
+/* The dark sidebar of the high contrast style belongs to the same frame. */
+body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark).colorful-frame .theme-dark {
+    --frame-background: inherit;
+    --frame-outline-color: inherit;
+    --frame-muted-color: inherit;
+}
+
+/* Labeled navigation places these tabs on the sidebar, below the frame. */
+body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark).colorful-frame.labeled-nav .mod-left-split .mod-top > .workspace-tab-header-container .workspace-tab-header {
+    --eink-frame: var(--eink-paper);
+    --eink-on-frame: var(--eink-ink);
+    --frame-outline-color: color-mix(in srgb, var(--eink-ink) 25%, var(--eink-paper));
+}
+
+/*
+ * E-ink tabs. Every state sets its fill and its text here, and the rules below
+ * apply them. Those need !important: the theme colors the parts of a tab one by
+ * one, with selectors for each combination of tab style and sidebar.
+ */
+body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark) .workspace-tab-header {
+    --eink-tab-fill: transparent;
+    --eink-tab-text: var(--eink-ink);
+    --background-modifier-hover: transparent;
+    --background-modifier-active-hover: transparent;
+    --tab-background-active: var(--eink-tab-fill);
+}
+
+body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark).colorful-frame .mod-top > .workspace-tab-header-container .workspace-tab-header {
+    --eink-tab-text: var(--eink-on-frame);
+}
+
+body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark) .workspace-tab-header-container .workspace-tab-header:not(.is-active):hover,
+body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark) .mod-sidedock .workspace-tab-header-container .workspace-tab-header.is-active {
+    --eink-tab-fill: var(--eink-fill);
+    --eink-tab-text: var(--eink-on-fill);
+}
+
+body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark) .mod-root .workspace-tab-header-container .workspace-tab-header.is-active {
+    --eink-tab-fill: var(--eink-paper);
+    --eink-tab-text: var(--eink-ink);
+}
+
+body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark).tabs-modern .mod-root .workspace-tab-header-container .workspace-tab-header.is-active {
+    --eink-tab-fill: var(--eink-ink);
+    --eink-tab-text: var(--eink-paper);
+}
+
+body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark).colorful-frame .mod-top > .workspace-tab-header-container .workspace-tab-header:not(.is-active):hover {
+    --eink-tab-fill: var(--frame-outline-color);
+    --eink-tab-text: var(--eink-on-frame);
+}
+
+body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark).colorful-frame :is(.mod-root, .mod-sidedock) .mod-top > .workspace-tab-header-container .workspace-tab-header.is-active {
+    --eink-tab-fill: var(--eink-on-frame);
+    --eink-tab-text: var(--eink-frame);
+}
+
+/* The underline styles mark the active tab with a line, not with a fill. */
+body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark).tabs-underline .mod-root .workspace-tab-header-container .workspace-tab-header.is-active,
+body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark).sidebar-tabs-underline .mod-sidedock .workspace-tab-header-container .workspace-tab-header.is-active {
+    --eink-tab-fill: transparent;
+    --eink-tab-text: var(--eink-ink);
+    --ax3: var(--eink-tab-text);
+}
+
+body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark).colorful-frame.tabs-underline .mod-root .mod-top > .workspace-tab-header-container .workspace-tab-header.is-active,
+body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark).colorful-frame.sidebar-tabs-underline .mod-sidedock .mod-top > .workspace-tab-header-container .workspace-tab-header.is-active {
+    --eink-tab-fill: transparent;
+    --eink-tab-text: var(--eink-on-frame);
+}
+
+body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark) .workspace-tab-header-container .workspace-tab-header.is-active {
+    background-color: var(--eink-tab-fill) !important;
+}
+
+body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark) .workspace-tab-header-container .workspace-tab-header.is-active .workspace-tab-header-inner {
+    background-color: transparent !important;
+}
+
+body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark) .workspace-tab-header-container .workspace-tab-header:not(.is-active):hover .workspace-tab-header-inner {
+    background-color: var(--eink-tab-fill) !important;
+}
+
+body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark) .workspace-tab-header :is(
+    .workspace-tab-header-inner-icon,
+    .workspace-tab-header-inner-title,
+    .workspace-tab-header-status-icon,
+    .workspace-tab-header-inner-close-button
+) {
+    color: var(--eink-tab-text) !important;
+}
+
+body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark) .workspace-tab-header :is(.workspace-tab-header-status-icon, .workspace-tab-header-inner-close-button):hover {
+    background-color: transparent;
+    box-shadow: inset 0 0 0 1px var(--eink-tab-text);
+}
+
+/* Window buttons and the buttons next to the tabs. */
+body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark) .titlebar-button:not(.mod-close):hover,
+body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark) :is(.workspace-tab-header-container, .sidebar-toggle-button) .clickable-icon:hover {
+    background-color: var(--eink-fill);
+    color: var(--eink-on-fill);
+}
+
+body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark).colorful-frame .titlebar-button,
+body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark).colorful-frame :is(.mod-top > .workspace-tab-header-container, .sidebar-toggle-button) .clickable-icon {
+    color: var(--eink-on-frame);
+}
+
+body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark).colorful-frame .titlebar-button:not(.mod-close):hover,
+body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark).colorful-frame :is(.mod-top > .workspace-tab-header-container, .sidebar-toggle-button) .clickable-icon:hover {
+    background-color: var(--frame-outline-color);
+    color: var(--eink-on-frame);
+}
+
+/*
+ * E-ink highlights and code in notes. Links, tags and code have their own text
+ * colors, which disappear on the fill. "!important" also covers the colors that
+ * snippets give to links and code.
+ */
+body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark) {
+    --code-background: var(--eink-paper);
+    --code-normal: var(--eink-ink);
+}
+
+body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark) .markdown-rendered mark:not([data-highlight]),
+body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark) .markdown-rendered mark:not([data-highlight]) :not(code, code *),
+body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark) .cm-s-obsidian span:is(.cm-highlight, .cm-formatting-highlight),
+body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark) .cm-s-obsidian span.cm-highlight * {
+    color: var(--eink-on-fill) !important;
+}
+
+body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark) .markdown-rendered mark:not([data-highlight]),
+body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark) .cm-s-obsidian span:is(.cm-highlight, .cm-formatting-highlight):not([class*="cm-highlight-"]) {
+    background-color: var(--eink-fill);
+    color: var(--eink-on-fill) !important;
+}
+
+/* Highlights with a color are pale, so they need the normal text color. */
+body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark) .markdown-rendered mark[data-highlight],
+body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark) .markdown-rendered mark[data-highlight] :not(code, code *),
+body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark) .cm-s-obsidian span.cm-highlight[class*="cm-highlight-"],
+body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark) .cm-s-obsidian span.cm-highlight[class*="cm-highlight-"] * {
+    color: var(--eink-ink) !important;
+}
+
+body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark) .markdown-rendered :not(pre) > code,
+body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark) .copy-box-text code.copy-box-md-code,
+body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark) .cm-s-obsidian span.cm-inline-code:not(.cm-hmd-indented-code, .hmd-hidden-token) {
+    background-color: var(--eink-paper) !important;
+    color: var(--eink-ink) !important;
 }

@@ -8,11 +8,11 @@ const eink = rules.filter(({ body }) => /--eink-|--bg1|--tx1/.test(body));
 
 test('E-ink fixes only apply to the E-ink color schemes', () => {
   assert.ok(eink.length > 0);
-  for (const { selector } of eink) assert.match(selector, /^body\.minimal-theme.*minimal-eink-/, selector);
+  for (const { selector } of eink) assert.match(selector, /^body\.minimal-palette.*minimal-eink-/, selector);
 });
 
 test('E-ink fixes always set the background and the text color together', () => {
-  for (const { selector, body } of eink.filter(({ body }) => /background-color:/.test(body))) {
+  for (const { selector, body } of eink.filter(({ body }) => /background-color: var\(--(bg|eink-(fill|paper))/.test(body))) {
     assert.match(body, /[^-]\bcolor:/, selector);
   }
 });

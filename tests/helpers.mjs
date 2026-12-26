@@ -37,11 +37,14 @@ function fakeBody() {
 }
 
 /** Starts the plugin in a fake vault. `files` persists between starts. */
-export async function start({ files = {}, language = 'en', originalEnabled = false, config = {} } = {}) {
+export async function start({ files = {}, language = 'en', originalEnabled = false, minimalActive = true, config = {} } = {}) {
   Object.assign(log, { language, notices: [], modals: [] });
   const body = fakeBody();
   const observers = [];
   globalThis.document = { body, getElementsByClassName: () => [] };
+  const theme = { minimalActive };
+  const listeners = {};
+  globalThis.getComputedStyle = () => ({ getPropertyValue: name => theme.minimalActive && name === '--bg1' ? ' #fff' : '' });
   globalThis.MutationObserver = class {
     constructor(callback) { this.callback = callback; }
     observe() { observers.push(this); }
@@ -72,13 +75,17 @@ export async function start({ files = {}, language = 'en', originalEnabled = fal
       setConfig: (key, value) => { vaultConfig[key] = value; },
       on() {},
     },
-    workspace: { on() {}, trigger() {}, onLayoutReady: callback => callback() },
+    workspace: {
+      on(name, callback) { (listeners[name] ??= []).push(callback); },
+      trigger(name) { listeners[name]?.forEach(callback => callback()); },
+      onLayoutReady: callback => callback(),
+    },
     setTheme() {}, updateFontSize() {},
   };
   const plugin = new MinimalThemeEnhanced(app, { id: 'minimal-theme-settings-enhanced' });
   await plugin.onload();
   await settle();
-  return { app, plugin, body, files, observers, vaultConfig };
+  return { app, plugin, body, files, observers, vaultConfig, theme };
 }
 
 export function flatten(items) {

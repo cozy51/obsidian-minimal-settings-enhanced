@@ -7,6 +7,7 @@ import { loadRules } from '../utils/styles';
 import { updateSidebar } from '../utils/theme';
 import { collectDropdownValues, planImport } from './import';
 import { confirmImport } from './import-modal';
+import { removePaletteClass, updatePaletteClass } from './palette';
 import { disableOriginal, isOriginalEnabled, readOriginalData } from './original-plugin';
 import { ENHANCED_DEFAULTS, EnhancedSettings } from './settings';
 import { EnhancedSettingsTab } from './settings-tab';
@@ -27,6 +28,8 @@ export default class MinimalThemeEnhanced extends MinimalTheme {
 
   async onload() {
     await super.onload();
+    updatePaletteClass();
+    this.registerEvent(this.app.workspace.on('css-change', updatePaletteClass));
     this.app.workspace.onLayoutReady(() => void this.onReady());
   }
 
@@ -37,6 +40,7 @@ export default class MinimalThemeEnhanced extends MinimalTheme {
     this.bodyObserver = undefined;
     this.conflictNotice?.hide();
     super.onunload();
+    removePaletteClass();
   }
 
   async loadSettings() {
@@ -65,6 +69,7 @@ export default class MinimalThemeEnhanced extends MinimalTheme {
   }
 
   private async onReady() {
+    updatePaletteClass();
     await this.offerFirstImport();
     // The plugin may have been disabled while the import dialog was open.
     if (!this.unloaded) this.watchOriginal();
