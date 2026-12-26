@@ -17,6 +17,18 @@ body.minimal-palette.theme-light.minimal-eink-light .theme-dark {
     --eink-ink: var(--tx1);
     --eink-fill: var(--tx1);
     --eink-on-fill: var(--bg1);
+    /*
+     * Plugins use these for hovered and selected items, and keep the normal text
+     * color. Minimal makes them black, which hides that text. Use a light fill
+     * here, and give the items of Obsidian itself the solid fill below.
+     */
+    --eink-soft-fill: color-mix(in srgb, var(--eink-ink) 18%, var(--eink-paper));
+    --background-modifier-hover: var(--eink-soft-fill);
+    --background-modifier-active-hover: var(--eink-soft-fill);
+    --interactive-hover: var(--eink-soft-fill);
+    --icon-color-hover: var(--eink-ink);
+    --icon-color-active: var(--eink-ink);
+    --icon-color-focused: var(--eink-ink);
 }
 
 /* The low contrast styles use a gray fill, which needs the normal text color. */
@@ -35,12 +47,10 @@ body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-ein
     .menu-item.selected:not(.is-label, .is-disabled),
     .suggestion-item.is-selected,
     .cm-tooltip-autocomplete > ul > li[aria-selected],
-    /* Callout Copy Buttons */
-    .callout-copy-button:hover,
-    /* Copy Box */
-    .copy-box-button:is(:hover, :focus-visible),
-    .copy-box-part:is(:hover, :focus-visible),
-    .copy-box-preset-option:hover
+    .clickable-icon:not(.input-right-decorator):is(:hover, :active, .is-active, .has-active-menu),
+    .text-icon-button:hover,
+    .status-bar-item.mod-clickable:hover,
+    .search-result-file-match:hover
 ) {
     --text-normal: var(--eink-on-fill);
     --text-muted: var(--eink-on-fill);
@@ -49,6 +59,9 @@ body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-ein
     --text-success: var(--eink-on-fill);
     --background-modifier-hover: var(--eink-fill);
     --icon-color: var(--eink-on-fill);
+    --icon-color-hover: var(--eink-on-fill);
+    --icon-color-active: var(--eink-on-fill);
+    --icon-color-focused: var(--eink-on-fill);
     --collapse-icon-color: var(--eink-on-fill);
     --nav-collapse-icon-color: var(--eink-on-fill);
     --nav-collapse-icon-color-collapsed: var(--eink-on-fill);
@@ -59,6 +72,19 @@ body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-ein
     --hotkey-background: transparent;
     background-color: var(--eink-fill);
     color: var(--eink-on-fill);
+}
+
+/*
+ * Minimal turns the text of every hovered button white. Undo that, except for
+ * buttons that are filled with the accent color.
+ */
+body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark) button:hover:not(.clickable-icon, .text-icon-button, .mod-cta, .mod-warning, .mod-destructive, [class*="primary"], [class*="accent"]) {
+    color: var(--eink-ink);
+}
+
+/* The calendar plugin inverts its text on these. */
+body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark) #calendar-container {
+    --background-modifier-hover: var(--eink-ink);
 }
 
 /* File colors from snippets or other plugins would vanish on the fill. */
