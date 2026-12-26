@@ -12,7 +12,7 @@ test('E-ink fixes only apply to the E-ink color schemes', () => {
 });
 
 test('E-ink fixes always set the background and the text color together', () => {
-  for (const { selector, body } of eink.filter(({ body }) => /background-color: var\(--(bg|eink-(fill|paper))/.test(body))) {
+  for (const { selector, body } of eink.filter(({ body }) => /background-color: var\(--(bg|eink-(fill|soft-fill|paper))/.test(body))) {
     assert.match(body, /[^-]\bcolor:/, selector);
   }
 });

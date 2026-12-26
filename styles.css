@@ -35,6 +35,24 @@ body.minimal-palette.theme-light.minimal-eink-light .theme-dark {
 body.minimal-palette:is(.theme-light.minimal-eink-light.minimal-light-tonal, .theme-dark.minimal-eink-dark.minimal-dark-tonal) {
     --eink-fill: var(--bg3);
     --eink-on-fill: var(--tx1);
+    --eink-soft-fill: color-mix(in srgb, var(--eink-ink) 9%, var(--eink-paper));
+}
+
+/*
+ * Only the selected item gets the solid fill. A hovered item gets the light one,
+ * so that both can be told apart. The rule below applies these colors.
+ */
+body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark) :is(
+    .tree-item-self.is-clickable,
+    .vertical-tab-nav-item,
+    .horizontal-tab-nav-item,
+    .clickable-icon:not(.has-active-menu),
+    .text-icon-button,
+    .status-bar-item.mod-clickable,
+    .search-result-file-match
+):hover:not(.is-active) {
+    --eink-fill: var(--eink-soft-fill);
+    --eink-on-fill: var(--eink-ink);
 }
 
 body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark) :is(
@@ -155,7 +173,11 @@ body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-ein
     --eink-tab-text: var(--eink-on-frame);
 }
 
-body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark) .workspace-tab-header-container .workspace-tab-header:not(.is-active):hover,
+body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark) .workspace-tab-header-container .workspace-tab-header:not(.is-active):hover {
+    --eink-tab-fill: var(--eink-soft-fill);
+    --eink-tab-text: var(--eink-ink);
+}
+
 body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark) .mod-sidedock .workspace-tab-header-container .workspace-tab-header.is-active {
     --eink-tab-fill: var(--eink-fill);
     --eink-tab-text: var(--eink-on-fill);
@@ -224,8 +246,8 @@ body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-ein
 /* Window buttons and the buttons next to the tabs. */
 body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark) .titlebar-button:not(.mod-close):hover,
 body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark) :is(.workspace-tab-header-container, .sidebar-toggle-button) .clickable-icon:hover {
-    background-color: var(--eink-fill);
-    color: var(--eink-on-fill);
+    background-color: var(--eink-soft-fill);
+    color: var(--eink-ink);
 }
 
 body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark).colorful-frame .titlebar-button,
