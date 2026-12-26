@@ -1,5 +1,9 @@
 # 変更履歴
 
+## 未リリース
+
+- 「詳細オプション」のリンク先をStyle SettingsからStyle Manager Enhancedに変更
+
 ## 1.0.0
 
 オリジナルの Minimal Theme Settings 9.0.0（コミット `d87e1e6`）を元にした最初のリリースです。

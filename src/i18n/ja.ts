@@ -7,7 +7,6 @@ export const ja: Record<TranslationKey, string> = {
   'Help': 'ヘルプ',
   'Learn how to use Minimal and read the documentation.': 'Minimalの使い方とドキュメント（英語）を確認できます。',
   'More options': '詳細オプション',
-  'Use the Style Settings plugin to fully customize Minimal.': 'Style Settingsプラグインを使うと、Minimalをさらに細かくカスタマイズできます。',
   'Open': '開く',
   'Enable': '有効にする',
   'Install': 'インストール',
@@ -140,6 +139,8 @@ export const ja: Record<TranslationKey, string> = {
   'Switch dark color scheme to Things (dark)': 'ダークモードの配色テーマを「Things」に変更',
 
   // Enhanced版で追加した文字列
+  'Use the Style Manager Enhanced plugin to fully customize Minimal.': 'Style Manager Enhancedプラグインを使うと、Minimalをさらに細かくカスタマイズできます。',
+
   'Display language': '表示言語',
   'Language used for this plugin\'s settings and commands.': 'このプラグインの設定画面とコマンド名に使用する言語を設定します。',
   'Follow Obsidian': 'Obsidianの言語設定に従う',

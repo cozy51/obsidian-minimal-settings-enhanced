@@ -9,7 +9,7 @@
 | `src/i18n/` | 翻訳。英語の原文がそのまま翻訳キーになります |
 | `src/enhanced/` | 表示言語、インポート、競合の警告。`main.ts` がビルドの入口です |
 | `src/main.ts` | オリジナル。設定タブを差し替えるための `createSettingTab()` だけ追加 |
-| `src/settings.ts` | オリジナル。ボタンなど直接表示する文字列を `t()` で囲んだだけ |
+| `src/settings.ts` | オリジナル。直接表示する文字列を `t()` で囲み、「More options」の対象をStyle Manager Enhancedに変更 |
 | `src/commands/`、`src/utils/` | オリジナルのまま |
 
 設定項目名、説明、選択肢、コマンド名は表示直前に翻訳するので、オリジナルのコードに手を加える必要はありません。

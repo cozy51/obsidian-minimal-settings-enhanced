@@ -9,6 +9,7 @@ A fork of [Minimal Theme Settings](https://github.com/kepano/obsidian-minimal-se
 - Settings, commands, notices and dialogs in Japanese or English.
 - Import of your settings from the original plugin.
 - A warning when the original plugin is enabled at the same time.
+- **More options** opens [Style Manager Enhanced](https://github.com/cozy51/obsidian-style-manager-enhanced) instead of Style Settings.
 
 | Enhanced | Based on original | Requires Obsidian |
 |---|---|---|
