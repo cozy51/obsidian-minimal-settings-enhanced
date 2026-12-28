@@ -93,6 +93,20 @@ body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-ein
 }
 
 /*
+ * The text cursor is black, so it cannot be seen on the solid fill. While an
+ * item is being renamed, show it as an outlined text field instead. The class is
+ * repeated to outrank the hover colors above.
+ */
+body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark) .tree-item-self.tree-item-self.tree-item-self:is(.is-being-renamed, :has(> .tree-item-inner.is-being-renamed)) {
+    --eink-fill: var(--eink-paper);
+    --eink-on-fill: var(--eink-ink);
+    background-color: var(--eink-paper);
+    box-shadow: inset 0 0 0 2px var(--eink-ink);
+    caret-color: var(--eink-ink);
+    color: var(--eink-ink);
+}
+
+/*
  * Minimal turns the text of every hovered button white. Undo that, except for
  * buttons that are filled with the accent color.
  */
