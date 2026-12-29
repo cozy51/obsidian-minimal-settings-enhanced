@@ -314,6 +314,30 @@ body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-ein
 }
 
 /*
+ * E-ink selected table cells, in notes and in Bases. Obsidian paints the
+ * selection on top of the cells, so the solid fill of Minimal hides the text. Use
+ * a translucent fill, and an outline to tell it apart from striped rows.
+ */
+body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark) {
+    --table-selection: color-mix(in srgb, var(--eink-ink) 18%, transparent);
+    --table-selection-border-color: var(--eink-ink);
+    --table-selection-border-width: 2px;
+    --table-drag-handle-background-active: var(--eink-soft-fill);
+    --table-drag-handle-color-active: var(--eink-ink);
+}
+
+/* Power Tables fills the cells with the text selection color in some cases. */
+body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark) .ptb-sel {
+    --text-selection: var(--table-selection);
+}
+
+/* The text selection has no solid fill here, so its text must not be inverted. */
+body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark) :is(.cm-table-widget:is(.has-selection, .is-selected), .ptb-sel) ::selection,
+body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark) .ptb-sel::selection {
+    color: var(--eink-ink);
+}
+
+/*
  * "Colorful active states" fills the active file with the accent color. The
  * fill is too light for white text in most color schemes, so limit its
  * lightness. Dark Catppuccin already pairs a light fill with dark text. File

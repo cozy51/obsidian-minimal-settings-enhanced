@@ -16,3 +16,9 @@ test('E-ink fixes always set the background and the text color together', () => 
     assert.match(body, /[^-]\bcolor:/, selector);
   }
 });
+
+test('E-ink table selection is translucent, because it covers the cell text', () => {
+  const values = eink.flatMap(({ body }) => [...body.matchAll(/--table-selection:\s*([^;]+);/g)].map(([, value]) => value));
+  assert.ok(values.length > 0);
+  for (const value of values) assert.match(value, /, transparent\)$/);
+});
