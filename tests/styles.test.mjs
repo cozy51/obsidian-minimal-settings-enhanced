@@ -49,6 +49,12 @@ test('E-ink replaces every accent color of Excalidraw, which sets them as inline
   }
 });
 
+test('E-ink keys inside buttons follow the text color of the button', () => {
+  const { body } = eink.concat(rules).find(({ selector }) => selector.endsWith(' button kbd'));
+  assert.match(body, /[^-]\bcolor: inherit;/);
+  assert.match(body, /background-color: color-mix\(in srgb, currentColor \d+%, transparent\)/);
+});
+
 test('The version is the same in every file', () => {
   const read = (name) => JSON.parse(readFileSync(new URL(`../${name}`, import.meta.url), 'utf8'));
   const { version, minAppVersion } = read('manifest.json');
