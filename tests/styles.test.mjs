@@ -22,3 +22,10 @@ test('E-ink table selection is translucent, because it covers the cell text', ()
   assert.ok(values.length > 0);
   for (const value of values) assert.match(value, /, transparent\)$/);
 });
+
+test('E-ink text selection color is translucent, because plugins fill items with it', () => {
+  const values = eink.flatMap(({ selector, body }) => [...body.matchAll(/--text-selection:\s*([^;]+);/g)].map(([, value]) => ({ selector, value })));
+  assert.ok(values.length > 0);
+  // The editor paints this layer behind the text, which is inverted there.
+  for (const { value } of values.filter(({ selector }) => !selector.endsWith('.cm-selectionLayer'))) assert.match(value, /, transparent\)$/);
+});

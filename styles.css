@@ -26,6 +26,11 @@ body.minimal-palette.theme-light.minimal-eink-light .theme-dark {
     --background-modifier-hover: var(--eink-soft-fill);
     --background-modifier-active-hover: var(--eink-soft-fill);
     --interactive-hover: var(--eink-soft-fill);
+    /*
+     * Plugins also fill selected cells and items with the text selection color.
+     * It must be translucent, because some paint it on top of the text.
+     */
+    --text-selection: color-mix(in srgb, var(--eink-ink) 18%, transparent);
     --icon-color-hover: var(--eink-ink);
     --icon-color-active: var(--eink-ink);
     --icon-color-focused: var(--eink-ink);
@@ -326,9 +331,17 @@ body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-ein
     --table-drag-handle-color-active: var(--eink-ink);
 }
 
-/* Power Tables fills the cells with the text selection color in some cases. */
-body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark) .ptb-sel {
-    --text-selection: var(--table-selection);
+/*
+ * Selected text itself keeps the solid fill of Minimal, except in selected table
+ * cells. The editor draws its own selection in some modes, such as Vim.
+ */
+body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark) :not(.ptb-sel, .ptb-sel *, .cm-table-widget:is(.has-selection, .is-selected) *)::selection {
+    background-color: var(--eink-fill);
+    color: var(--eink-on-fill);
+}
+
+body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark) .cm-selectionLayer {
+    --text-selection: var(--eink-fill);
 }
 
 /* The text selection has no solid fill here, so its text must not be inverted. */
@@ -344,6 +357,18 @@ body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-ein
 body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark) .fd-editor.fd-theme-default {
     --fd-lane-title-bg: var(--eink-soft-fill);
     --fd-lane-title-text: var(--eink-ink);
+}
+
+/* Style Manager Enhanced fills its badges with the border color, which is black here. */
+body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark) {
+    --sm-badge-primary-bg: var(--eink-soft-fill);
+    --sm-badge-primary-color: var(--eink-ink);
+}
+
+/* Hover Editor always uses white text on the accent color, which is white in dark mode. */
+body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark) .popover.hover-editor {
+    --he-title-bar-active-fg: var(--eink-paper);
+    --he-title-bar-active-action: var(--eink-paper);
 }
 
 /*
