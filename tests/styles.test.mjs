@@ -38,12 +38,15 @@ test('E-ink hover keeps the text of selected buttons readable', () => {
   for (const { selector } of hover) assert.ok(selector.includes('.mle-sim-preset.is-active'), selector);
 });
 
-test('E-ink fixes the fill and the icon of the selected Excalidraw tool together', () => {
-  const { selector, body } = rules.find(({ body }) => body.includes('--color-surface-primary-container'));
+test('E-ink replaces every accent color of Excalidraw, which sets them as inline styles', () => {
+  const { selector, body } = rules.find(({ body }) => body.includes('--color-surface-primary-container:'));
   assert.match(selector, /^body\.minimal-palette.*minimal-eink-/);
-  // Excalidraw sets both as inline styles.
-  assert.match(body, /--color-surface-primary-container: [^;]+ !important;/);
-  assert.match(body, /--color-on-primary-container: [^;]+ !important;/);
+  const declarations = body.split(';').map((line) => line.trim()).filter(Boolean);
+  for (const declaration of declarations) assert.match(declaration, / !important$/);
+  const names = declarations.map((declaration) => declaration.split(':')[0]);
+  for (const name of ['surface-primary-container', 'on-primary-container', 'primary', 'primary-darker', 'primary-darkest', 'primary-light', 'brand-hover']) {
+    assert.ok(names.includes(`--color-${name}`), name);
+  }
 });
 
 test('The version is the same in every file', () => {

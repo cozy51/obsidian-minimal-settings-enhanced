@@ -383,14 +383,58 @@ body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-ein
 }
 
 /*
- * Excalidraw derives the fill and the icon of the selected tool from the accent
- * color, which gives black on dark gray. Use its own text and panel colors, so
- * that this also works when the drawing is dark and Obsidian is light. Its
- * dynamic styling sets inline styles on these elements, hence "!important".
+ * Excalidraw derives most fills from the accent color, which gives black on dark
+ * gray. Build them from its own text and panel colors instead, so that this also
+ * works when the drawing is dark and Obsidian is light. Its dynamic styling sets
+ * inline styles on these elements, hence "!important".
  */
 body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark) :is(.excalidraw, .excalidraw .Modal) {
     --color-surface-primary-container: color-mix(in srgb, var(--color-on-surface) 18%, var(--color-surface-lowest)) !important;
     --color-on-primary-container: var(--color-on-surface) !important;
+    --color-primary: var(--color-on-surface) !important;
+    --color-primary-darker: color-mix(in srgb, var(--color-on-surface) 88%, var(--color-surface-lowest)) !important;
+    --color-primary-darkest: color-mix(in srgb, var(--color-on-surface) 80%, var(--color-surface-lowest)) !important;
+    --color-primary-hover: var(--color-primary-darker) !important;
+    --color-brand-hover: var(--color-primary-darker) !important;
+    --color-brand-active: var(--color-primary-darkest) !important;
+    --color-primary-light: var(--color-surface-primary-container) !important;
+    --color-primary-light-darker: color-mix(in srgb, var(--color-on-surface) 30%, var(--color-surface-lowest)) !important;
+    --default-bg-color: var(--color-surface-lowest) !important;
+}
+
+/* The button hover rules above must follow the drawing, but not in embedded notes. */
+body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark) .excalidraw :is(.layer-ui__wrapper, .Island, .Modal, .sidebar, .dropdown-menu) {
+    --eink-ink: var(--color-on-surface);
+    --eink-soft-fill: var(--color-surface-primary-container);
+}
+
+/* The selected sidebar tab looks like the selected tool. */
+body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark) .excalidraw .sidebar-tab-trigger[data-state="active"] {
+    --button-bg: var(--color-surface-primary-container);
+    --button-hover-bg: var(--color-surface-primary-container);
+    --button-color: var(--color-on-surface);
+    --button-hover-color: var(--color-on-surface);
+    color: var(--color-on-surface);
+}
+
+/*
+ * These are filled with the text color, also while hovered. Excalidraw uses
+ * white text on some of them, even in dark drawings. ".excalidraw" is repeated
+ * to outrank the button hover rules above.
+ */
+body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark) .excalidraw.excalidraw.excalidraw :is(.ExcButton--color-primary.ExcButton--variant-filled, .Dialog__action-button--primary, .library-menu-browse-button, .ttd-dialog-panel-button.excalidraw-button, .chat-interface__send-button, .collab-button, .disable-view-mode:hover) {
+    color: var(--color-surface-lowest) !important;
+}
+
+/* These have no solid fill, but would get white text from Minimal or Excalidraw. */
+body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark) .excalidraw.excalidraw.excalidraw :is(.ExcButton--color-primary:is(.ExcButton--variant-outlined, .ExcButton--variant-icon), .dropdown-menu-item--selected) {
+    color: var(--color-on-surface);
+}
+
+/* The search results of the Excalidraw script store keep the normal text color. */
+body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark) .excalidraw-scriptengine-install .active-highlight {
+    background-color: var(--eink-soft-fill);
+    color: var(--eink-ink);
 }
 
 /*
