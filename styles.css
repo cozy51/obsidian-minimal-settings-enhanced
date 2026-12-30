@@ -383,6 +383,17 @@ body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-ein
 }
 
 /*
+ * Excalidraw derives the fill and the icon of the selected tool from the accent
+ * color, which gives black on dark gray. Use its own text and panel colors, so
+ * that this also works when the drawing is dark and Obsidian is light. Its
+ * dynamic styling sets inline styles on these elements, hence "!important".
+ */
+body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark) :is(.excalidraw, .excalidraw .Modal) {
+    --color-surface-primary-container: color-mix(in srgb, var(--color-on-surface) 18%, var(--color-surface-lowest)) !important;
+    --color-on-primary-container: var(--color-on-surface) !important;
+}
+
+/*
  * "Colorful active states" fills the active file with the accent color. The
  * fill is too light for white text in most color schemes, so limit its
  * lightness. Dark Catppuccin already pairs a light fill with dark text. File

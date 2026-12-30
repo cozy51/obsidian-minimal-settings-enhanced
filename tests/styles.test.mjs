@@ -38,6 +38,14 @@ test('E-ink hover keeps the text of selected buttons readable', () => {
   for (const { selector } of hover) assert.ok(selector.includes('.mle-sim-preset.is-active'), selector);
 });
 
+test('E-ink fixes the fill and the icon of the selected Excalidraw tool together', () => {
+  const { selector, body } = rules.find(({ body }) => body.includes('--color-surface-primary-container'));
+  assert.match(selector, /^body\.minimal-palette.*minimal-eink-/);
+  // Excalidraw sets both as inline styles.
+  assert.match(body, /--color-surface-primary-container: [^;]+ !important;/);
+  assert.match(body, /--color-on-primary-container: [^;]+ !important;/);
+});
+
 test('The version is the same in every file', () => {
   const read = (name) => JSON.parse(readFileSync(new URL(`../${name}`, import.meta.url), 'utf8'));
   const { version, minAppVersion } = read('manifest.json');
