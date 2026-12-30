@@ -113,9 +113,20 @@ body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-ein
 
 /*
  * Minimal turns the text of every hovered button white. Undo that, except for
- * buttons that are filled with the accent color.
+ * buttons that are filled with the text or accent color. The last ones in the
+ * list belong to MathLive Enhanced, Power Tables Enhanced and Flow Diagram.
  */
-body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark) button:hover:not(.clickable-icon, .text-icon-button, .mod-cta, .mod-warning, .mod-destructive, [class*="primary"], [class*="accent"]) {
+body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark) button:hover:not(.clickable-icon, .text-icon-button, .mod-cta, .mod-warning, .mod-destructive, [class*="primary"], [class*="accent"], .mle-sim-preset.is-active, .mle-sim-play, .ptb-stats-btn, .fd-plus, .fd-collapse.is-collapsed) {
+    color: var(--eink-ink);
+}
+
+/*
+ * Plugins often fill the selected button with the text or accent color, which
+ * the rule above would hide. Set the fill as well, and mark it with an outline.
+ */
+body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark) button:hover:is(.is-active, .is-selected, [aria-pressed="true"], [aria-checked="true"], [aria-selected="true"]):not(.clickable-icon, .text-icon-button, .mod-cta, .mod-warning, .mod-destructive, [class*="primary"], [class*="accent"], .mle-sim-preset.is-active, .mle-sim-play, .ptb-stats-btn, .fd-plus, .fd-collapse.is-collapsed) {
+    background-color: var(--eink-soft-fill);
+    box-shadow: inset 0 0 0 2px var(--eink-ink);
     color: var(--eink-ink);
 }
 
