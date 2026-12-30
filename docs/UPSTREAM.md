@@ -61,14 +61,11 @@ git remote set-url --push upstream DISABLED
 
 ## リリース手順
 
-1. `manifest.json`、`package.json`、`package-lock.json`、`versions.json`、`CHANGELOG.md` のバージョンを更新します。`main.js` もリポジトリに含めているので、`npm run build` で作り直してコミットし、`main` に取り込みます。
-2. バージョンと同じ名前のタグを付けて送信します。
+BRATは、公開済みのGitHubリリースのバージョンが手元より新しいときだけ更新します。`main` に取り込んだだけでは更新は届かないので、利用者に届けたい変更では必ずバージョンを上げます。
 
-   ```bash
-   git tag 1.0.0
-   git push origin 1.0.0
-   ```
+1. `manifest.json`、`package.json`、`package-lock.json`、`versions.json`、`CHANGELOG.md` のバージョンを更新します。`main.js` もリポジトリに含めているので、`npm run build` で作り直してコミットします。
+2. `main` に取り込みます。そのバージョンのリリースがまだなければ、GitHub Actionsが同じ名前のタグを付け、`main.js`、`manifest.json`、`styles.css` を添付したリリースを公開します。下書きにはしません。
 
-3. GitHub Actionsが `main.js`、`manifest.json`、`styles.css` を付けた下書きリリース「v1.0.0」を作ります。内容を確認して公開します。
+タグは `v` なしです。Obsidianのコミュニティプラグインは、タグと `manifest.json` のバージョンの完全一致が条件だからです。
 
-タグは `v` なしを推奨します。Obsidianのコミュニティプラグインは、タグと `manifest.json` のバージョンの完全一致が条件だからです。`v1.0.0` のタグでもワークフローは動きます。
+失敗したときは、Actionsの「Release Obsidian plugin」を再実行します。

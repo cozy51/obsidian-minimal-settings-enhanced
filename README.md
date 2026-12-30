@@ -31,7 +31,7 @@ Minimal Themeを先にインストールしてください。
 
 ### BRAT
 
-[BRAT](https://github.com/TfTHacker/obsidian42-brat)に `cozy51/obsidian-minimal-settings-enhanced` を追加します（リリースの公開後に使えます）。
+[BRAT](https://github.com/TfTHacker/obsidian42-brat)に `cozy51/obsidian-minimal-settings-enhanced` を追加します。新しいバージョンが公開されると、BRATの更新確認で更新できます。
 
 ## 表示言語
 

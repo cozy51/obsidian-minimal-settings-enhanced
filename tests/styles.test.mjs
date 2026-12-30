@@ -29,3 +29,19 @@ test('E-ink text selection color is translucent, because plugins fill items with
   // The editor paints this layer behind the text, which is inverted there.
   for (const { value } of values.filter(({ selector }) => !selector.endsWith('.cm-selectionLayer'))) assert.match(value, /, transparent\)$/);
 });
+
+test('E-ink hover keeps the text of selected buttons readable', () => {
+  const hover = eink.filter(({ selector }) => / button:hover/.test(selector));
+  const selected = hover.find(({ selector }) => selector.includes(':is(.is-active,'));
+  assert.match(selected.body, /background-color: var\(--eink-soft-fill\)/);
+  // These keep their own solid fill, so their text must not turn into the ink color.
+  for (const { selector } of hover) assert.ok(selector.includes('.mle-sim-preset.is-active'), selector);
+});
+
+test('The version is the same in every file', () => {
+  const read = (name) => JSON.parse(readFileSync(new URL(`../${name}`, import.meta.url), 'utf8'));
+  const { version, minAppVersion } = read('manifest.json');
+  assert.equal(read('package.json').version, version);
+  assert.equal(read('package-lock.json').version, version);
+  assert.equal(read('versions.json')[version], minAppVersion);
+});
