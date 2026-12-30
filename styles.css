@@ -338,6 +338,15 @@ body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-ein
 }
 
 /*
+ * Flow Diagram fills the lane titles with the border color, which is black here.
+ * Its other color themes bring their own fill, so only change the default one.
+ */
+body.minimal-palette:is(.theme-light.minimal-eink-light, .theme-dark.minimal-eink-dark) .fd-editor.fd-theme-default {
+    --fd-lane-title-bg: var(--eink-soft-fill);
+    --fd-lane-title-text: var(--eink-ink);
+}
+
+/*
  * "Colorful active states" fills the active file with the accent color. The
  * fill is too light for white text in most color schemes, so limit its
  * lightness. Dark Catppuccin already pairs a light fill with dark text. File
